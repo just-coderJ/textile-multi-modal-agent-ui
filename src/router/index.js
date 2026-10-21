@@ -10,6 +10,7 @@ import AdminLayout from '../components/admin/AdminLayout.vue'
 import AdminDashboard from '../components/admin/AdminDashboard.vue'
 import AdminListPage from '../components/admin/AdminListPage.vue'
 import AdminSettings from '../components/admin/AdminSettings.vue'
+import AdminKnowledge from '../components/admin/AdminKnowledge.vue'
 import { ADMIN_PAGES } from '../components/admin/adminData.js'
 import {
   KEYWORDS_API_PROPS,
@@ -31,7 +32,7 @@ import { hasPermission, ROLE_LABELS, MODULE_LABELS } from '../utils/permission.j
  *   - /compliance  合规校验
  *   - /fabric      面料识别
  * - /admin        管理后台布局（仅 admin 权限，meta.perm 由子路由继承）
- *   - /admin/dashboard | knowledge | intents | pipelines | tasks
+ *   - /admin/dashboard | knowledge
  *   - /admin/keywords | traces | users | questions | settings
  * 每个业务路由通过 meta.perm 声明所需权限，由全局守卫统一校验
  */
@@ -90,7 +91,7 @@ const routes = [
         path: 'dashboard',
         name: 'admin-dashboard',
         component: AdminDashboard,
-        meta: { title: 'Dashboard' }
+        meta: { title: '数据概览' }
       },
       // 后端动态菜单（纺织智能体）对应页面，菜单可见性由 /getRouters 按角色下发
       {
@@ -131,30 +132,8 @@ const routes = [
       {
         path: 'knowledge',
         name: 'admin-knowledge',
-        component: AdminListPage,
-        meta: { title: '知识库管理', crumbGroup: '纺织智能体' },
-        props: ADMIN_PAGES.knowledge
-      },
-      {
-        path: 'intents',
-        name: 'admin-intents',
-        component: AdminListPage,
-        meta: { title: '意图管理' },
-        props: ADMIN_PAGES.intents
-      },
-      {
-        path: 'pipelines',
-        name: 'admin-pipelines',
-        component: AdminListPage,
-        meta: { title: '流水线管理', crumbGroup: '数据通道' },
-        props: ADMIN_PAGES.pipelines
-      },
-      {
-        path: 'tasks',
-        name: 'admin-tasks',
-        component: AdminListPage,
-        meta: { title: '流水线任务', crumbGroup: '数据通道' },
-        props: ADMIN_PAGES.tasks
+        component: AdminKnowledge,
+        meta: { title: '知识库管理', crumbGroup: '纺织智能体' }
       },
       {
         path: 'keywords',
