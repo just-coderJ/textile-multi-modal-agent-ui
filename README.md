@@ -88,11 +88,11 @@ textile-ai-agent-ui/
 │   ├── router/index.js       # 路由表 + 登录/权限守卫
 │   ├── store/index.js        # 全局状态（用户、会话、流式）
 │   ├── api/                  # chatApi / bizApi / adminApi / authApi 接口封装
-│   ├── views/                # 业务页面（问答/报价/调研/合规/面料/知识库/登录）
+│   ├── views/                # 业务页面（问答/报价/调研/合规/面料/登录）
 │   ├── components/
 │   │   ├── MainLayout.vue    # 前台布局（侧边栏 + 内容区）
 │   │   ├── ChatInput.vue / ChatMessage.vue / LoadingDots.vue
-│   │   └── admin/            # 管理后台（布局、数据概览、列表页、设置）
+│   │   └── admin/            # 管理后台（布局、数据概览、知识库管理、列表页、设置）
 │   └── utils/                # 权限、格式化工具函数
 └── README.md
 ```
