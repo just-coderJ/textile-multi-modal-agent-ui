@@ -140,7 +140,7 @@ const LOCAL_NAV = [
   {
     label: '导航',
     items: [
-      { route: 'admin-dashboard', label: 'Dashboard', icon: 'grid' },
+      { route: 'admin-dashboard', label: '数据概览', icon: 'grid' },
       { route: 'admin-knowledge', label: '知识库管理', icon: 'database' },
       { route: 'admin-keywords', label: '关键词映射', icon: 'key' },
       { route: 'admin-traces', label: '链路追踪', icon: 'trace' }
@@ -167,7 +167,7 @@ function buildDynamicNav(menus) {
   })
   if (!items.length) return null
   return [
-    { label: '导航', items: [{ route: 'admin-dashboard', label: 'Dashboard', icon: 'grid' }] },
+    { label: '导航', items: [{ route: 'admin-dashboard', label: '数据概览', icon: 'grid' }] },
     { label: '纺织智能体', items },
     { label: '设置', items: SETTINGS_ITEMS }
   ]

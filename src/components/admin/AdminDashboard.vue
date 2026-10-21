@@ -2,7 +2,7 @@
   <div class="dash-page">
     <div class="page-head">
       <div>
-        <h1>Dashboard</h1>
+        <h1>数据概览</h1>
         <p>纺织智能体运行概览（实时数据）</p>
       </div>
       <button class="refresh-btn" :disabled="loading" @click="loadData">
