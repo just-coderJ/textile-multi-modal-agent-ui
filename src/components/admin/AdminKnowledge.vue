@@ -6,7 +6,7 @@
         <AppIcon name="upload" :size="16" />
         <div>
           <strong>上传知识库文档</strong>
-          <small>支持 .md / .txt / .pdf，单文件 ≤ 20MB；上传后自动切片并向量化，供综合问答检索</small>
+          <small>支持 .md / .doc / .docx / .txt / .pdf，单文件 ≤ 20MB；上传后自动切片并向量化，供综合问答检索</small>
         </div>
       </div>
       <div class="kb-upload-row">
@@ -20,10 +20,10 @@
         </label>
         <label class="kb-file" :class="{ dragging }">
           <AppIcon name="file" :size="15" />
-          <span>{{ file ? file.name : '选择文件（md / txt / pdf）' }}</span>
+          <span>{{ file ? file.name : '选择文件（md / word / txt / pdf）' }}</span>
           <input
             type="file"
-            accept=".md,.txt,.pdf"
+            :accept="ALLOWED_EXTS"
             @change="onFileChange"
           />
         </label>
@@ -108,6 +108,9 @@ const KB_TYPE_LABELS = {
   competitor: '竞品资料'
 }
 
+const ALLOWED_EXTS = ['md', 'txt', 'pdf', 'doc', 'docx']
+const MAX_FILE_SIZE = 20 * 1024 * 1024
+
 export default {
   name: 'AdminKnowledge',
   components: { AppIcon },
@@ -149,8 +152,24 @@ export default {
     },
     onFileChange(event) {
       const files = event.target.files
-      this.file = files && files.length ? files[0] : null
-      this.message = ''
+      const f = files && files.length ? files[0] : null
+      if (f) {
+        const ext = (f.name.split('.').pop() || '').toLowerCase()
+        if (!ALLOWED_EXTS.includes(ext)) {
+          this.notify(`不支持的文件类型 .${ext}，仅支持 ${ALLOWED_EXTS.join(' / ')}`, 'err')
+          event.target.value = ''
+          this.file = null
+          return
+        }
+        if (f.size > MAX_FILE_SIZE) {
+          this.notify('文件大小超过 20MB 限制', 'err')
+          event.target.value = ''
+          this.file = null
+          return
+        }
+        this.file = f
+        this.message = ''
+      }
     },
     async loadList() {
       this.loading = true
