@@ -110,3 +110,10 @@ dist
 
 # qoder
 .qoder
+
+# 本地代码教程文档（仅本地阅读，不上传 GitHub）
+tutorials/
+
+# CSDN/掘金专栏草稿与面试题库（本地私有，不上传 GitHub）
+blog/
+interview/
