@@ -83,6 +83,34 @@ export function buildResource({ base, listPath = '/list' }) {
 export const keywordApi = buildResource({ base: '/agent/keyword' })
 // 模型配置（新表 ai_model）
 export const modelApi = buildResource({ base: '/agent/model' })
+
+/**
+ * 模型管理聚合数据：平台、当前模型、本月用量与额度摘要。
+ * @returns {Promise<{summary,platforms,models,currentModels}>}
+ */
+export async function fetchModelOverview() {
+  return unwrapData(await axios.get(`${API_BASE_URL}/agent/model/overview`, {
+    headers: authHeaders(),
+    timeout: 15000
+  }))
+}
+
+/** 启用/停用模型 */
+export async function updateModelStatus(id, status) {
+  return unwrapOk(await axios.put(`${API_BASE_URL}/agent/model/${id}/status`, null, {
+    params: { status },
+    headers: authHeaders(),
+    timeout: 10000
+  }))
+}
+
+/** 将模型设为同类型中的当前使用模型 */
+export async function activateModel(id) {
+  return unwrapOk(await axios.put(`${API_BASE_URL}/agent/model/${id}/activate`, null, {
+    headers: authHeaders(),
+    timeout: 10000
+  }))
+}
 // 链路追踪 / AI 调用日志（新表 ai_business_log）
 export const logApi = buildResource({ base: '/agent/log' })
 // 提示词模板（既有 ai_prompt_template，GET 根路径返回列表）

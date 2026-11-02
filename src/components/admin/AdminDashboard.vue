@@ -44,10 +44,10 @@
         <div v-else class="empty-hint">暂无调用记录（新接口上线后的访问会自动累计）</div>
       </div>
 
-      <!-- 百炼接口使用情况 -->
+      <!-- 模型接口使用情况 -->
       <div class="dash-card">
-        <div class="card-title">百炼接口使用情况</div>
-        <div class="card-desc">按业务场景与模型聚合的模型调用统计</div>
+        <div class="card-title">模型接口使用情况</div>
+        <div class="card-desc">按业务场景、平台与模型聚合的调用统计</div>
         <table v-if="modelCalls.length" class="model-table">
           <thead>
             <tr>

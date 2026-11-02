@@ -8,13 +8,13 @@ import ComplianceView from '../views/ComplianceView.vue'
 import FabricView from '../views/FabricView.vue'
 import AdminLayout from '../components/admin/AdminLayout.vue'
 import AdminDashboard from '../components/admin/AdminDashboard.vue'
+import AdminModel from '../components/admin/AdminModel.vue'
 import AdminListPage from '../components/admin/AdminListPage.vue'
 import AdminSettings from '../components/admin/AdminSettings.vue'
 import AdminKnowledge from '../components/admin/AdminKnowledge.vue'
 import { ADMIN_PAGES } from '../components/admin/adminData.js'
 import {
   KEYWORDS_API_PROPS,
-  MODEL_API_PROPS,
   TRACES_API_PROPS,
   PROMPT_API_PROPS,
   AGENT_CHAT_API_PROPS
@@ -93,6 +93,10 @@ const routes = [
         component: AdminDashboard,
         meta: { title: '数据概览' }
       },
+      {
+        path: 'models',
+        redirect: '/admin/agent/model'
+      },
       // 后端动态菜单（纺织智能体）对应页面，菜单可见性由 /getRouters 按角色下发
       {
         path: 'agent/chat',
@@ -118,9 +122,8 @@ const routes = [
       {
         path: 'agent/model',
         name: 'admin-agent-model',
-        component: AdminListPage,
-        meta: { title: '模型配置', crumbGroup: '纺织智能体' },
-        props: { ...ADMIN_PAGES.model, ...MODEL_API_PROPS }
+        component: AdminModel,
+        meta: { title: '模型管理', crumbGroup: '纺织智能体' }
       },
       {
         path: 'agent/log',

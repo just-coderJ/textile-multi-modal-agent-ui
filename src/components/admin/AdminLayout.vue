@@ -135,7 +135,7 @@ const SETTINGS_ITEMS = [
   { route: 'admin-settings', label: '系统设置', icon: 'settings' }
 ]
 
-const MODEL_MANAGEMENT_ITEM = { route: 'admin-models', label: '模型管理', icon: 'sparkle' }
+const MODEL_MANAGEMENT_ITEM = { route: 'admin-agent-model', label: '模型管理', icon: 'sparkle' }
 
 // 本地回退菜单：后端动态菜单不可用（未接入/接口失败）时的演示导航
 const LOCAL_NAV = [
@@ -170,7 +170,7 @@ function buildDynamicNav(menus) {
   })
   if (!items.length) return null
   return [
-    { label: '导航', items: [{ route: 'admin-dashboard', label: '数据概览', icon: 'grid' }, MODEL_MANAGEMENT_ITEM] },
+    { label: '导航', items: [{ route: 'admin-dashboard', label: '数据概览', icon: 'grid' }] },
     { label: '纺织智能体', items },
     { label: '设置', items: SETTINGS_ITEMS }
   ]
