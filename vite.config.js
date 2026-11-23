@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
+  base: './', // 生产环境添加这一行，表示使用相对路径
   plugins: [vue()],
   server: {
     port: 3000,
