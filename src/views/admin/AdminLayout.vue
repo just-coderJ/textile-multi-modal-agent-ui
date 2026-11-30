@@ -104,7 +104,7 @@
 </template>
 
 <script>
-import AppIcon from '../AppIcon.vue'
+import AppIcon from '../../components/AppIcon.vue'
 import { store } from '../../store/index.js'
 
 // 后端菜单 path -> 后台页路由名（见 router 的 /admin 子路由）

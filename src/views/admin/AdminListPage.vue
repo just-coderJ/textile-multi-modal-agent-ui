@@ -98,7 +98,7 @@
 </template>
 
 <script>
-import AppIcon from '../AppIcon.vue'
+import AppIcon from '../../components/AppIcon.vue'
 
 export default {
   name: 'AdminListPage',

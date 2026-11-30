@@ -298,7 +298,7 @@
 </template>
 
 <script>
-import AppIcon from '../AppIcon.vue'
+import AppIcon from '../../components/AppIcon.vue'
 import { modelApi, fetchModelOverview, updateModelStatus, activateModel } from '../../api/adminApi.js'
 import { store } from '../../store/index.js'
 

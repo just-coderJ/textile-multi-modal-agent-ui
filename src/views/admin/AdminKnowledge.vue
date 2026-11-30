@@ -99,7 +99,7 @@
 </template>
 
 <script>
-import AppIcon from '../AppIcon.vue'
+import AppIcon from '../../components/AppIcon.vue'
 import { knowledgeApi } from '../../api/adminApi.js'
 
 const KB_TYPE_LABELS = {
