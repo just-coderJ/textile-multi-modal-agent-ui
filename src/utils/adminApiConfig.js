@@ -1,4 +1,4 @@
-import { keywordApi, modelApi, logApi, promptApi, chatSessionApi } from '../../api/adminApi.js'
+import { keywordApi, modelApi, logApi, promptApi, chatSessionApi } from '../api/adminApi.js'
 
 /**
  * 管理后台各模块与后端接口的对接配置

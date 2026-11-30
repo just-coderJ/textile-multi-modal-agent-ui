@@ -12,13 +12,13 @@ import AdminModel from '../components/admin/AdminModel.vue'
 import AdminListPage from '../components/admin/AdminListPage.vue'
 import AdminSettings from '../components/admin/AdminSettings.vue'
 import AdminKnowledge from '../components/admin/AdminKnowledge.vue'
-import { ADMIN_PAGES } from '../components/admin/adminData.js'
+import { ADMIN_PAGES } from '../utils/adminData.js'
 import {
   KEYWORDS_API_PROPS,
   TRACES_API_PROPS,
   PROMPT_API_PROPS,
   AGENT_CHAT_API_PROPS
-} from '../components/admin/adminApiConfig.js'
+} from '../utils/adminApiConfig.js'
 import { store } from '../store/index.js'
 import { hasPermission, ROLE_LABELS, MODULE_LABELS } from '../utils/permission.js'
 

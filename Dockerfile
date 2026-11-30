@@ -5,7 +5,7 @@ FROM node:16-alpine as build-stage
 WORKDIR /app
 
 # 将项目源代码（包括 package.json）复制到工作目录
-COPY . .
+COPY .. .
 
 # 设置 npm registry 地址为国内源
 RUN npm config set registry https://registry.npmmirror.com
@@ -21,7 +21,7 @@ FROM nginx:1.22.1 as server-stage
 
 USER root
 
-COPY ./docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 
