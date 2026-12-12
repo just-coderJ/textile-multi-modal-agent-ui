@@ -7,6 +7,25 @@
 ![SSE](https://img.shields.io/badge/Stream-SSE-orange)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
+> **EN** — A Vue 3 + Vite frontend for a textile-trade AI agent. Five business modules
+> (Q&A, quotation, market research, contract compliance, fabric defect detection) with
+> SSE streaming, multimodal input, speech recognition, and an admin dashboard with live
+> model-usage analytics. Backend: Spring Boot + LangChain4j + DashScope.
+>
+> **中文** — 本项目为纺织外贸 AI 智能体的前端，详见下方功能特性与快速开始。
+
+
+## 🖼️ 预览
+
+**综合问答**（SSE 流式输出 · 多模态附件 · 语音输入）
+
+![综合问答页面](imgs/qa.png)
+
+
+**管理后台**（数据概览 · 模型调用用量与耗时 · 最近调用明细）
+
+![数据概览](imgs/dashboard.png)
+
 ## ✨ 功能特性
 
 ### 业务前台
@@ -77,23 +96,24 @@ npm run preview   # 本地预览构建产物
 ## 📁 项目结构
 
 ```
-textile-ai-agent-ui/
+textile-multi-modal-agent-ui/
 ├── index.html                # 入口 HTML
 ├── vite.config.js            # Vite 配置（含 /api 开发代理）
 ├── Dockerfile                # 多阶段构建（Node 构建 + Nginx 托管）
-├── docker/nginx.conf         # 生产环境反向代理配置
+├── nginx.conf                # 生产环境反向代理配置
+├── docs/                     # README 配图（问答页、数据概览）
+├── mock/mock-server.mjs      # 无后端时的本地 mock 服务（npm run mock）
 ├── src/
 │   ├── main.js               # 应用入口
 │   ├── App.vue               # 根组件
 │   ├── router/index.js       # 路由表 + 登录/权限守卫
 │   ├── store/index.js        # 全局状态（用户、会话、流式）
 │   ├── api/                  # chatApi / bizApi / adminApi / authApi 接口封装
-│   ├── views/                # 业务页面（问答/报价/调研/合规/面料/登录）
-│   ├── components/
-│   │   ├── MainLayout.vue    # 前台布局（侧边栏 + 内容区）
-│   │   ├── ChatInput.vue / ChatMessage.vue / LoadingDots.vue
-│   │   └── admin/            # 管理后台（布局、数据概览、知识库管理、列表页、设置）
-│   └── utils/                # 权限、格式化工具函数
+│   ├── views/                # 业务页面 + admin/（后台页面）
+│   ├── components/           # 通用组件（布局、输入框、消息、图标）
+│   ├── config.js             # 应用级配置
+│   └── utils/                # 工具函数与后台页面配置
+├── LICENSE                   # MIT
 └── README.md
 ```
 
@@ -136,7 +156,7 @@ textile:
 docker build -t textile-agent-ui .
 docker run -d -p 80:80 textile-agent-ui
 ```
-`docker/nginx.conf` 中将 `/api` 反向代理到后端服务地址，部署前请按实际后端 host:port 调整。
+`nginx.conf` 中将 `/api` 反向代理到后端服务地址，部署前请按实际后端 host:port 调整。
 
 ### 数据库迁移
 后端统计与限额依赖新增列：

@@ -5,7 +5,7 @@ export default defineConfig({
   base: './', // 生产环境添加这一行，表示使用相对路径
   plugins: [vue()],
   server: {
-    port: 3000,
+    port: 5173, // 3000
     host: true,
     // 开发环境通过代理转发 /api 请求到本地后端，
     // 与生产环境 Nginx 同域代理行为保持一致，避免跨域问题

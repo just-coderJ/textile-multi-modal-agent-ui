@@ -412,7 +412,7 @@ export default {
       this.previewSrc = src
     },
     focus() {
-      this.$refs.inputRef.focus()
+      // this.$refs.inputRef.focus()
     }
   },
   mounted() {
