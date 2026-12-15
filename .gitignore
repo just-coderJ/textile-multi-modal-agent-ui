@@ -107,8 +107,9 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-# qoder
+# ai
 .qoder
+.workbuddy
 
 # 本地代码教程文档（仅本地阅读，不上传 GitHub）
 tutorials/
